@@ -1,4 +1,4 @@
-/* The Claude and Codex usage cards: a header, then a bar per limit. Limits
+/* The AI usage card, a page each for Claude and Codex: a header, then a bar per limit. Limits
    sharing a bar overlap, shortest on top, told apart by colour: the
    accent, then its pair. */
 
@@ -69,8 +69,9 @@ progressbar.usage-bar.high > trough > progress {
   background: @ew_usage_high;
 }
 
-/* Shorter than the cards in the row above. */
+/* Shorter than the cards in the row above. The dots' own margin makes up
+   the rest at the bottom. */
 .ai-usage.widget-card {
   padding-top: 10px;
-  padding-bottom: 10px;
+  padding-bottom: 6px;
 }

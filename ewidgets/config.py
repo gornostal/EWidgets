@@ -2,6 +2,9 @@
 
 [gesture]
 fingers=4
+
+[power]
+url=https://bezsvitla.com.ua/kyiv/cherha-1-1
 """
 
 from pathlib import Path
@@ -26,5 +29,15 @@ def get_int(group: str, key: str, default: int) -> int:
         return default
     try:
         return keyfile.get_integer(group, key)
+    except GLib.Error:
+        return default
+
+
+def get_string(group: str, key: str, default: str) -> str:
+    keyfile = _load()
+    if not keyfile:
+        return default
+    try:
+        return keyfile.get_string(group, key)
     except GLib.Error:
         return default

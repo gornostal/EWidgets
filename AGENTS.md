@@ -4,8 +4,8 @@ A widget blade for Pantheon (elementary OS 8, Wayland). It glides down from the
 top of the screen on a three-finger swipe down and shows the weather plus
 the playing song with previous / play-pause / next controls (any MPRIS player).
 Below them, tiles toggle Do Not Disturb and dark mode and lock the screen,
-next to two cards showing how much of your Claude Code and Codex plan limits
-you have used, and a countdown timer.
+next to a card showing how much of your Claude Code and Codex plan limits
+you have used (one page each), the power-outage schedule, and a countdown timer.
 
 Python + GTK 4 (PyGObject). No extra dependencies.
 
@@ -36,15 +36,27 @@ between the next 5 hours and the next 5 days.
 
 ## AI usage
 
-The Claude and Codex cards show the 5-hour session and weekly limits with
+The AI usage card has a page for Claude, then one for Codex, swiped between
+like the weather's. Each shows the 5-hour session and weekly limits with
 when each resets. Claude's per-model weekly limits (Fable's) share the weekly
 bar in a second colour, worked out from the OS accent in `core/theme.py`. They call the same
 undocumented endpoints as the official CLIs, as
 [ai-usagebar](https://github.com/akitaonrails/ai-usagebar) does, with the
 login the CLI saved in `~/.claude/.credentials.json` or `~/.codex/auth.json`.
-Those files are only read. When a token has expired, the card asks you to run
-the CLI, which refreshes it. The cards refresh every 5 minutes while the blade
+Those files are only read. When a token has expired, the page asks you to run
+the CLI, which refreshes it. The pages refresh every 5 minutes while the blade
 is open.
+
+## Power outages
+
+The power card lists the schedule as rows alternating between power on and
+off, the one for now first, highlighted, with how long until it changes.
+Tomorrow's rows sit under a "Tomorrow" line once it's published. The
+schedule is scraped from [bezsvitla.com.ua](https://bezsvitla.com.ua), which
+embeds each queue's day as JSON on its page (tomorrow's once published). The
+queue page is `[power] url=` in `ewidgets.conf` (Zakarpattia, queue 3.2 by
+default). It refreshes every 20 minutes while the app runs, whether the
+blade is open or not; a failed scrape keeps the last schedule.
 
 ## Countdown
 
@@ -113,6 +125,7 @@ ewidgets/
   widgets/            one module or package per widget, plus shared pieces
     weather/          forecast.py fetches, conditions.py maps codes, widget.py draws
     ai_usage/         sources.py fetches Claude and Codex limits, widget.py draws
+    power_outage/     schedule.py scrapes the outage schedule, widget.py draws
     countdown/        dial.py is the number wheel, alarm.py notifies and plays alarm.wav
     media_player.py
     tiles.py          square tiles: Do Not Disturb, dark mode, lock screen

@@ -1,0 +1,71 @@
+/* The power-outage card: a row per stretch of the schedule, alternating
+   between power on (a grey dot) and off (a red dot, on a darker band). The
+   row for now is in full colour, the rest dimmed. The on dot stays grey, not
+   the accent, so it can't look like the off dot with a red or orange accent. */
+
+.power-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.power-row {
+  padding: 2px 6px;
+  margin: 0 -6px; /* the bands reach past the text, which lines up with the title */
+  border-radius: 4px;
+  font-size: 12px;
+  color: @ew_text_dim;
+}
+
+.power-row.off {
+  background: @ew_fill;
+}
+
+.power-row.current {
+  color: @ew_text;
+}
+
+.power-row.current .power-state {
+  font-weight: 600;
+}
+
+.power-state {
+  font-weight: 500;
+}
+
+.power-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 4px;
+  background: @ew_text_faint;
+}
+
+.power-row.off .power-dot {
+  background: @ew_usage_high;
+}
+
+/* Loading, or no schedule to show: like the AI usage card's. */
+.power-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: @ew_text_dim;
+}
+
+/* The line above tomorrow's rows. */
+.power-day {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: @ew_text_faint;
+}
+
+/* Where the schedule ends, or how old it is. */
+.power-note {
+  font-size: 11px;
+  color: @ew_text_faint;
+}
+
+/* Shorter than the cards in the row above, like the AI usage card beside it. */
+.power-outage.widget-card {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}

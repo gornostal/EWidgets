@@ -1,3 +1,3 @@
-from .widget import ClaudeUsage, CodexUsage
+from .widget import AiUsage
 
-__all__ = ["ClaudeUsage", "CodexUsage"]
+__all__ = ["AiUsage"]

@@ -17,6 +17,8 @@ Escape or click elsewhere, and it's gone.
 - 🌙 **Quick toggles.** Do Not Disturb, dark mode and lock screen, one tap each.
 - 🤖 **AI usage.** How much of your Claude Code and Codex plan limits you've
   used, and when they reset.
+- 🔌 **Power outages.** When the power is on and off today and tomorrow,
+  from bezsvitla.com.ua.
 - ⏲️ **Countdown timer.** Spin the dials, press start, and get a ping when
   time's up, even with the panel closed.
 

@@ -1,6 +1,7 @@
-"""Cards showing how much of their plan limits Claude Code and Codex have used:
-a bar per limit (the 5-hour session, the week) with when it resets. A
-per-model weekly limit shares the weekly bar, in its own colour.
+"""A card showing how much of their plan limits Claude Code and Codex have
+used, one page each (Claude first), swiped between like the weather's: a bar
+per limit (the 5-hour session, the week) with when it resets. A per-model
+weekly limit shares the weekly bar, in its own colour.
 
 Requests run on a worker thread, and the last usage is cached so the card has
 something to show as soon as the blade opens.
@@ -12,6 +13,7 @@ from collections.abc import Callable
 
 from gi.repository import GLib, Gtk
 
+from ..carousel import Carousel, CarouselDots
 from .sources import Limit, SignInNeeded, Usage, fetch_claude, fetch_codex, load_cache, save_cache
 
 # Often enough to follow a session, rarely enough not to be rate-limited.
@@ -101,9 +103,11 @@ class _Meter(Gtk.Box):
                     bar.remove_css_class(level)
 
 
-class _UsageCard(Gtk.Box):
+class _UsagePage(Gtk.Box):
+    """One service's limits. Each page refreshes on its own while the blade is open."""
+
     def __init__(self, title: str, name: str, fetch: Callable[[], Usage]) -> None:
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["ai-usage"])
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self._name = name
         self._fetch = fetch
         self._usage = load_cache(name)
@@ -207,11 +211,12 @@ class _UsageCard(Gtk.Box):
             self.set_tooltip_text(f"{usage.plan} plan · {updated}" if usage.plan else updated)
 
 
-class ClaudeUsage(_UsageCard):
+class AiUsage(Gtk.Box):
     def __init__(self) -> None:
-        super().__init__("Claude", "claude", fetch_claude)
-
-
-class CodexUsage(_UsageCard):
-    def __init__(self) -> None:
-        super().__init__("Codex", "codex", fetch_codex)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["ai-usage"])
+        self._carousel = Carousel(on_page_changed=lambda page: self._dots.set_page(page))
+        self._carousel.append(_UsagePage("Claude", "claude", fetch_claude))
+        self._carousel.append(_UsagePage("Codex", "codex", fetch_codex))
+        self._dots = CarouselDots(self._carousel)
+        self.append(self._carousel)
+        self.append(self._dots)

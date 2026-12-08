@@ -50,15 +50,16 @@ class EWidgetsApp(Gtk.Application):
         )
 
         from .core.blade import WidgetBlade
-        from .widgets.ai_usage import ClaudeUsage, CodexUsage
+        from .widgets.ai_usage import AiUsage
         from .widgets.countdown import Countdown
         from .widgets.media_player import MediaPlayer
+        from .widgets.power_outage import PowerOutage
         from .widgets.tiles import DarkMode, DoNotDisturb, LockScreen
         from .widgets.weather import Weather
 
         cards: list[Gtk.Widget] = [Weather(), MediaPlayer()]
         tiles: list[Gtk.Widget] = [DoNotDisturb(), DarkMode(), LockScreen()]
-        usage: list[Gtk.Widget] = [ClaudeUsage(), CodexUsage()]
+        usage: list[Gtk.Widget] = [AiUsage(), PowerOutage()]
         self.blade = WidgetBlade(self, [[cards], [tiles, usage, [Countdown()]]])
         # Tiles are at least as wide as the cards above them are tall, and
         # widen to fill the row. They stretch to the height of the usage cards
