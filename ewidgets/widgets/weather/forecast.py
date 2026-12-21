@@ -34,7 +34,7 @@ GEOCLUE_TIMEOUT_S = 15
 type Location = tuple[float, float, str | None]  # latitude, longitude, place name
 
 
-def _get_json(url: str, params: dict[str, Any] | None = None) -> Any:
+def get_json(url: str, params: dict[str, Any] | None = None) -> Any:
     if params:
         url += "?" + urllib.parse.urlencode(params)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -71,7 +71,7 @@ def _geoclue_location() -> Location:
 
 
 def _ip_location() -> Location:
-    info = _get_json(IP_LOCATION_URL)
+    info = get_json(IP_LOCATION_URL)
     if info.get("status") != "success":
         raise LookupError("IP lookup failed")
     return info["lat"], info["lon"], info.get("city")
@@ -86,7 +86,7 @@ def _locate() -> Location:
 
 def fetch_forecast() -> dict[str, Any]:
     latitude, longitude, place = _locate()
-    forecast = _get_json(
+    forecast = get_json(
         FORECAST_URL,
         {
             "latitude": round(latitude, 4),

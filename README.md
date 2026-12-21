@@ -11,7 +11,8 @@ Escape or click elsewhere, and it's gone.
 ## What's inside
 
 - 🌤️ **Weather.** The next 5 hours or the next 5 days, for wherever you are.
-  No account or API key needed.
+  No account or API key needed. Can also chart your own temperature and
+  humidity sensors.
 - 🎵 **Now playing.** The current song with play, pause and skip, whether it's
   Spotify, your browser or any other music player.
 - 🌙 **Quick toggles.** Do Not Disturb, dark mode and lock screen, one tap each.

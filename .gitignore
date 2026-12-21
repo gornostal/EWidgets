@@ -16,3 +16,4 @@ dist/
 
 # Local test VM notes
 vbox/
+.env

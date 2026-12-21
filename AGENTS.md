@@ -34,6 +34,13 @@ find it.
 Swipe left or right with two fingers on the card (or click the dots) to switch
 between the next 5 hours and the next 5 days.
 
+With `SENSORS_URL=` in `.env` (in the repo's root, ignored by git), two more pages chart the home
+sensors' temperature and humidity over the last 12, 24 or 48 hours (one choice
+for both pages). The URL is a sensor-log API: a small service on a Raspberry Pi
+that serves the readings as JSON from `/latest` and `/readings`. It's polled
+every 10 minutes while the app runs, whether the blade is open or not. Keep the
+URL out of anything committed; the repo is public.
+
 ## AI usage
 
 The AI usage card has a page for Claude, then one for Codex, swiped between
@@ -123,7 +130,8 @@ ewidgets/
     theme.py          loads the styles, follows the OS light/dark preference
     color.py          derives a second colour from the accent, for shared bars
   widgets/            one module or package per widget, plus shared pieces
-    weather/          forecast.py fetches, conditions.py maps codes, widget.py draws
+    weather/          forecast.py fetches, conditions.py maps codes, widget.py draws;
+                      sensors.py fetches the home sensors, history.py charts them
     ai_usage/         sources.py fetches Claude and Codex limits, widget.py draws
     power_outage/     schedule.py scrapes the outage schedule, widget.py draws
     countdown/        dial.py is the number wheel, alarm.py notifies and plays alarm.wav

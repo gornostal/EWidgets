@@ -28,3 +28,70 @@
   font-size: 13px;
   color: @ew_text_faint;
 }
+
+/* The home sensors' pages. The chart's lines take their colours from the dots. */
+.sensor-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sensor-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: @ew_text_dim;
+}
+
+.sensor-value {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sensor-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 4px;
+  color: @ew_accent;
+  background: currentColor;
+}
+
+.sensor-dot.series-1 {
+  color: @ew_accent_pair;
+}
+
+/* The grid, times and values; the grid is fainter still. */
+.sensor-chart {
+  font-size: 10px;
+  color: @ew_text_dim;
+}
+
+/* The time under the pointer, on a chip that keeps it legible over the lines. */
+.sensor-time {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: @ew_glass;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sensor-range,
+.sensor-range:backdrop {
+  min-width: 0;
+  min-height: 0;
+  padding: 1px 5px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 500;
+  color: @ew_text_dim;
+}
+
+.sensor-range:hover {
+  background: @ew_fill_subtle;
+}
+
+.sensor-range:checked {
+  background: @ew_fill_strong;
+  color: @ew_text;
+}

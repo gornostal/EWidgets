@@ -1,4 +1,5 @@
-"""The weather card: current weather, the next 5 hours and the next 5 days.
+"""The weather card: current weather, the next 5 hours and the next 5 days, then
+the home sensors' temperature and humidity if SENSORS_URL is set.
 
 Network requests run on a worker thread so the blade never stutters, and the
 last forecast is cached so the card has something to show as soon as the
@@ -12,9 +13,11 @@ from typing import Any
 
 from gi.repository import GLib, Gtk, Pango
 
+from ...config import get_env
 from ..carousel import Carousel, CarouselDots
 from .conditions import DESCRIPTIONS, describe
 from .forecast import fetch_forecast, load_cache, save_cache
+from .history import SensorHistory
 
 # Open-Meteo updates hourly.
 REFRESH_INTERVAL_S = 30 * 60
@@ -64,8 +67,12 @@ class Weather(Gtk.Box):
         self._timer = 0
 
         self._carousel = Carousel(on_page_changed=lambda page: self._dots.set_page(page))
-        self._carousel.append(self._build_now_page())
-        self._carousel.append(self._build_days_page())
+        self._forecast_pages = (self._build_now_page(), self._build_days_page())
+        for page in self._forecast_pages:
+            self._carousel.append(page)
+        if url := get_env("SENSORS_URL", ""):
+            for page in SensorHistory(url).pages:
+                self._carousel.append(page)
         self._dots = CarouselDots(self._carousel)
         self.append(self._carousel)
         self.append(self._dots)
@@ -173,7 +180,8 @@ class Weather(Gtk.Box):
             return
         place = forecast.get("place")
         credit = "Weather data by Open-Meteo.com"
-        self.set_tooltip_text(f"{place}\n{credit}" if place else credit)
+        for page in self._forecast_pages:
+            page.set_tooltip_text(f"{place}\n{credit}" if place else credit)
 
         # Open-Meteo gives times as local times at the forecast's location.
         now = datetime.now(UTC).replace(tzinfo=None) + timedelta(seconds=forecast["utc_offset_seconds"])
