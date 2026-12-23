@@ -59,11 +59,11 @@ is open.
 The power card lists the schedule as rows alternating between power on and
 off, the one for now first, highlighted, with how long until it changes.
 Tomorrow's rows sit under a "Tomorrow" line once it's published. The
-schedule is scraped from [bezsvitla.com.ua](https://bezsvitla.com.ua), which
-embeds each queue's day as JSON on its page (tomorrow's once published). The
-queue page is `[power] url=` in `ewidgets.conf` (Zakarpattia, queue 3.2 by
-default). It refreshes every 20 minutes while the app runs, whether the
-blade is open or not; a failed scrape keeps the last schedule.
+schedule comes from Zakarpattiaoblenergo's outage service, which publishes it
+only as a picture of a table (tomorrow's once published); `schedule.py` finds
+the table's lines and reads the colours in the queue's row. The queue is
+`[power] queue=` in `ewidgets.conf` (3.2 by default). It refreshes every 20 minutes while the app runs, whether the
+blade is open or not; a failed update keeps the last schedule.
 
 ## Countdown
 
@@ -133,7 +133,7 @@ ewidgets/
     weather/          forecast.py fetches, conditions.py maps codes, widget.py draws;
                       sensors.py fetches the home sensors, history.py charts them
     ai_usage/         sources.py fetches Claude and Codex limits, widget.py draws
-    power_outage/     schedule.py scrapes the outage schedule, widget.py draws
+    power_outage/     schedule.py reads the outage schedule off a picture, widget.py draws
     countdown/        dial.py is the number wheel, alarm.py notifies and plays alarm.wav
     media_player.py
     tiles.py          square tiles: Do Not Disturb, dark mode, lock screen

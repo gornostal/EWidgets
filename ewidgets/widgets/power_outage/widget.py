@@ -17,7 +17,7 @@ from gi.repository import GLib, Gtk
 
 from .schedule import Interval, Schedule, fetch_schedule, load_cache, save_cache
 
-# The site updates its schedules a few times a day.
+# The utility updates its schedules a few times a day.
 REFRESH_INTERVAL_S = 20 * 60
 # After failing to update for this long, the card says how old its schedule is.
 STALE_AFTER_S = 3600
@@ -59,7 +59,7 @@ def _day(at: float) -> date:
 
 
 def _end(at: float) -> str:
-    """When a stretch ends: like the site, midnight is 24:00."""
+    """When a stretch ends: midnight is 24:00."""
     return "24:00" if _is_midnight(at) else _clock(at)
 
 
@@ -130,7 +130,7 @@ class PowerOutage(Gtk.Box):
 
     def _fetch_in_background(self) -> None:
         try:
-            schedule = fetch_schedule()
+            schedule = fetch_schedule(self._schedule)
         except Exception as e:  # noqa: BLE001 - any failure just keeps the old schedule
             print(f"ewidgets: power schedule update failed: {e}")
             schedule = None
@@ -217,4 +217,4 @@ class PowerOutage(Gtk.Box):
 
         if schedule:
             updated = time.strftime("Updated %H:%M", time.localtime(schedule.fetched_at))
-            self.set_tooltip_text(f"{updated}\nSchedule from bezsvitla.com.ua")
+            self.set_tooltip_text(f"{updated}\nQueue {schedule.queue}, from Zakarpattiaoblenergo")

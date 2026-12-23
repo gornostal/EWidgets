@@ -4,7 +4,7 @@
 fingers=4
 
 [power]
-url=https://bezsvitla.com.ua/kyiv/cherha-1-1
+queue=1.1
 
 Addresses that shouldn't end up in the public repo come from the environment,
 or from .env in the repo's root, which git ignores:
