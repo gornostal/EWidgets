@@ -292,7 +292,10 @@ start_app() {
         info "Not in a Wayland session; it'll start next time you log in to the Secure Session."
         return
     fi
-    setsid -f "$DIR/bin/ewidgets" show >/dev/null 2>&1 </dev/null
+    # Some terminals and shells don't pass this on, and without it GTK uses the
+    # Adwaita icons instead of elementary's.
+    XDG_CURRENT_DESKTOP=${XDG_CURRENT_DESKTOP:-Pantheon} \
+        setsid -f "$DIR/bin/ewidgets" show >/dev/null 2>&1 </dev/null
     info "Done. Press Escape or click elsewhere to hide it."
 }
 
